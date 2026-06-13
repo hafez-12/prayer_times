@@ -1,0 +1,725 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&display=swap');
+
+* {
+  font-family: 'Cairo', sans-serif;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --green-light: #E7F9A9;
+  --green-mid: #c5e86a;
+  --brown-dark: #442F38;
+  --glass-bg: rgba(255, 255, 255, 0.15);
+  --glass-border: rgba(255, 255, 255, 0.3);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  --radius: 16px;
+}
+
+body.loading-state {
+  background-color: #1a1a2e !important;
+}
+
+body.loading-state #paje {
+  background-color: #1a1a2e !important;
+  background-image: none !important;
+}
+
+body {
+  min-height: 100vh;
+  padding-bottom: 40px;
+  background-color: #1a1a2e;
+}
+
+#paje {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center center;
+  transition: background-image 1s ease-in-out, background-color 1s ease-in-out;
+}
+
+#paje.bg-moon {
+  background-image: url('imges/moon.png');
+  background-position: 20% 25%;
+}
+
+#paje.bg-sun {
+  background-image: url('imges/sun.png');
+  background-position: 20% 20%;
+}
+
+#paje.bg-sunrise {
+  background-image: url('imges/sunrise.png');
+  background-position: 20% 50%;
+}
+
+#paje.bg-sunset {
+  background-image: url('imges/sunset.png');
+  background-position: 20% 45%;
+}
+
+
+@keyframes pulse-ring {
+
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 5px rgba(231, 249, 169, 0.07),
+      0 0 45px rgba(231, 249, 169, 0.18),
+      inset 0 0 25px rgba(255, 255, 255, 0.04),
+      0 12px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 12px rgba(231, 249, 169, 0.13),
+      0 0 75px rgba(231, 249, 169, 0.33),
+      inset 0 0 40px rgba(255, 255, 255, 0.08),
+      0 12px 40px rgba(0, 0, 0, 0.45);
+  }
+}
+
+
+h1 {
+  font-size: 46px;
+  color: #fff;
+  text-align: center;
+  padding: 30px 20px 10px;
+  font-weight: 800;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+  letter-spacing: 2px;
+}
+
+.card {
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  padding: 16px;
+  margin: 20px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: rgba(10, 10, 30, 0.35);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 2px solid rgba(231, 249, 169, 0.5);
+  box-shadow:
+    0 0 0 6px rgba(231, 249, 169, 0.08),
+    0 0 55px rgba(231, 249, 169, 0.22),
+    inset 0 0 35px rgba(255, 255, 255, 0.05),
+    0 14px 45px rgba(0, 0, 0, 0.5);
+  animation: pulse-ring 3s ease-in-out infinite;
+  color: #fff;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: scale(1.04);
+}
+
+.card h3 {
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0.9;
+  letter-spacing: 0.5px;
+}
+
+.card h3 span {
+  color: var(--green-light);
+  font-weight: 800;
+}
+
+.card #time {
+  font-size: 38px;
+  font-weight: 800;
+  color: var(--green-light);
+  letter-spacing: 2px;
+  text-shadow: 0 0 25px rgba(231, 249, 169, 0.7);
+  margin: 6px 0;
+}
+
+.card .city-label {
+  font-size: 12px;
+  opacity: 0.8;
+  margin-top: 2px;
+}
+
+
+.hijri-section {
+  width: 340px;
+  margin: 0 auto 20px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: 14px 20px;
+  text-align: center;
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+
+.hijri-section h3 {
+  font-size: 14px;
+  opacity: 0.8;
+  margin-bottom: 4px;
+}
+
+.hijri-section #hijri {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--green-light);
+}
+
+
+.selects-row {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 0 auto 24px;
+  width: 100%;
+  max-width: 720px;
+  padding: 0 16px;
+}
+
+.select-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.select-group label {
+  font-size: 14px;
+  color: #fff;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.select-group select {
+  width: 200px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  font-family: 'Cairo', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+  transition: border 0.3s, background 0.3s;
+  -webkit-appearance: none;
+  appearance: none;
+  text-align: right;
+  direction: rtl;
+}
+
+.select-group select option {
+  background: #442F38;
+  color: #fff;
+}
+
+.select-group select:focus,
+.select-group select:hover {
+  border-color: var(--green-light);
+  background: rgba(255, 255, 255, 0.22);
+}
+
+
+.prayerTimes {
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  direction: rtl;
+  scroll-snap-type: x mandatory;
+  gap: 16px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 10px 16px 20px;
+}
+
+.prayerTimes::-webkit-scrollbar {
+  height: 6px;
+}
+
+.prayerTimes::-webkit-scrollbar-thumb {
+  background: rgba(231, 249, 169, 0.4);
+  border-radius: 10px;
+}
+
+.prayerTime {
+  flex-shrink: 0;
+  scroll-snap-align: start;
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px 16px;
+  width: 160px;
+  text-align: center;
+  color: #fff;
+  transition: transform 0.3s ease, border-color 0.3s, background 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.prayerTime::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(to right, var(--green-light), var(--green-mid));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.prayerTime:hover {
+  transform: translateY(-6px);
+  border-color: var(--green-light);
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.prayerTime:hover::before {
+  opacity: 1;
+}
+
+.prayer-icon {
+  font-size: 26px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.prayerTime h3 {
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  color: var(--green-light);
+}
+
+.prayerTime .prayer-time-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.prayerTime .remaining-label {
+  font-size: 11px;
+  opacity: 0.65;
+  margin-bottom: 2px;
+}
+
+.prayerTime .remaining-value {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--green-light);
+  letter-spacing: 1px;
+}
+
+
+.loading,
+.errordata {
+  text-align: center;
+  color: #fff;
+  font-size: 18px;
+  margin: 20px;
+  opacity: 0.8;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+.error-msg {
+  text-align: center;
+  color: #ffcccc;
+  background: rgba(255, 80, 80, 0.2);
+  border: 1px solid rgba(255, 100, 100, 0.4);
+  border-radius: 10px;
+  padding: 12px 20px;
+  margin: 10px auto;
+  width: fit-content;
+  font-size: 14px;
+}
+
+@media (max-width: 1024px) {
+
+
+  #paje {
+    background-size: cover !important;
+    background-position: center center !important;
+  }
+
+
+  #paje.bg-moon {
+    background-image: url('imges/moon-mobile.png') !important;
+  }
+
+  #paje.bg-sun {
+    background-image: url('imges/sun-mobile.png') !important;
+  }
+
+  #paje.bg-sunrise {
+    background-image: url('imges/sunrise-mobile.png') !important;
+  }
+
+  #paje.bg-sunset {
+    background-image: url('imges/sunset-mobile.png') !important;
+  }
+
+
+  body {
+    padding-top: 32vh;
+    padding-bottom: 28px;
+  }
+
+  body.period-day {
+    padding-top: 26vh;
+  }
+
+  body.period-morning {
+    padding-top: 52vh;
+  }
+
+  body.period-evening {
+    padding-top: 46vh;
+  }
+
+
+  h1 {
+    font-size: 34px;
+    padding: 0 20px 12px;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7), 0 0 40px rgba(0, 0, 0, 0.4);
+  }
+
+
+  .card {
+    width: 224px;
+    height: 224px;
+    padding: 12px;
+    margin: 14px auto;
+    gap: 2px;
+  }
+
+  .card h3 {
+    font-size: 11px;
+  }
+
+  .card #time {
+    font-size: 28px;
+    letter-spacing: 1.5px;
+    margin: 4px 0;
+  }
+
+
+  .select-group select {
+    width: 175px;
+  }
+
+
+  .prayerTimes {
+    gap: 13px;
+  }
+
+  .prayerTime {
+    width: 142px;
+    padding: 16px 11px;
+  }
+
+  .prayerTime h3 {
+    font-size: 15px;
+  }
+
+  .prayerTime .prayer-time-value {
+    font-size: 19px;
+  }
+
+  .prayerTime .remaining-value {
+    font-size: 13px;
+  }
+
+  .prayer-icon {
+    font-size: 21px;
+  }
+
+  footer {
+    font-size: 12px;
+    margin-top: 22px;
+  }
+}
+
+@media (max-width: 768px) {
+
+  body {
+    padding-top: 35vh;
+    padding-bottom: 24px;
+  }
+
+  body.period-day {
+    padding-top: 28vh;
+  }
+
+  body.period-morning {
+    padding-top: 55vh;
+  }
+
+  body.period-evening {
+    padding-top: 50vh;
+  }
+
+  h1 {
+    font-size: 24px;
+    padding: 0 14px 10px;
+    letter-spacing: 0.3px;
+  }
+
+  .card {
+    width: 195px;
+    height: 195px;
+  }
+
+  .card #time {
+    font-size: 25px;
+  }
+
+
+  .selects-row {
+    gap: 12px;
+    margin-bottom: 16px;
+    padding: 0 12px;
+  }
+
+  .select-group select {
+    width: 150px;
+    padding: 8px 11px;
+    font-size: 13px;
+  }
+
+  .select-group label {
+    font-size: 12px;
+  }
+
+
+  .prayerTimes {
+    gap: 12px;
+    padding: 10px 16px 20px;
+  }
+
+  .prayerTime {
+    width: 115px;
+    padding: 14px 10px;
+    border-radius: 12px;
+  }
+
+  .prayerTime h3 {
+    font-size: 13px;
+    margin-bottom: 3px;
+  }
+
+  .prayerTime .prayer-time-value {
+    font-size: 16px;
+    margin-bottom: 6px;
+  }
+
+  .prayerTime .remaining-value {
+    font-size: 11px;
+  }
+
+  .prayerTime .remaining-label {
+    font-size: 9px;
+  }
+
+  .prayer-icon {
+    font-size: 17px;
+    margin-bottom: 4px;
+  }
+
+  footer {
+    font-size: 11px;
+    margin-top: 18px;
+  }
+}
+
+
+@media (max-width: 480px) {
+
+  body {
+    padding-top: 37vh;
+    padding-bottom: 20px;
+  }
+
+  body.period-day {
+    padding-top: 29vh;
+  }
+
+  body.period-morning {
+    padding-top: 56vh;
+  }
+
+  body.period-evening {
+    padding-top: 51vh;
+  }
+
+  h1 {
+    font-size: 20px;
+    padding: 0 12px 8px;
+  }
+
+  .card {
+    width: 172px;
+    height: 172px;
+    border-width: 1.5px;
+  }
+
+  .card h3 {
+    font-size: 10px;
+  }
+
+  .card #time {
+    font-size: 22px;
+  }
+
+  .card .city-label {
+    font-size: 9px;
+  }
+
+
+  .selects-row {
+    gap: 9px;
+    margin-bottom: 13px;
+    padding: 0 10px;
+  }
+
+  .select-group select {
+    width: 136px;
+    font-size: 12px;
+    padding: 7px 9px;
+  }
+
+  .select-group label {
+    font-size: 11px;
+  }
+
+
+  .prayerTimes {
+    gap: 10px;
+    padding: 10px 12px 20px;
+  }
+
+  .prayerTime {
+    width: 105px;
+    padding: 12px 8px;
+    border-radius: 11px;
+  }
+
+  .prayerTime h3 {
+    font-size: 12px;
+    margin-bottom: 3px;
+  }
+
+  .prayerTime .prayer-time-value {
+    font-size: 15px;
+    margin-bottom: 5px;
+  }
+
+  .prayerTime .remaining-value {
+    font-size: 10px;
+    letter-spacing: 0.5px;
+  }
+
+  .prayerTime .remaining-label {
+    font-size: 8px;
+  }
+
+  .prayer-icon {
+    font-size: 16px;
+    margin-bottom: 3px;
+  }
+
+}
+
+@media (max-width: 360px) {
+
+  body {
+    padding-top: 38vh;
+  }
+
+  body.period-day {
+    padding-top: 30vh;
+  }
+
+  body.period-morning {
+    padding-top: 57vh;
+  }
+
+  body.period-evening {
+    padding-top: 52vh;
+  }
+
+  h1 {
+    font-size: 17px;
+    padding: 0 10px 6px;
+  }
+
+  .card {
+    width: 152px;
+    height: 152px;
+  }
+
+  .card #time {
+    font-size: 19px;
+  }
+
+  .prayerTimes {
+    gap: 8px;
+    padding: 10px 8px 16px;
+  }
+
+  .prayerTime {
+    width: 95px;
+    padding: 10px 6px;
+    border-radius: 10px;
+  }
+
+  .prayerTime h3 {
+    font-size: 11px;
+  }
+
+  .prayerTime .prayer-time-value {
+    font-size: 13px;
+  }
+
+  .prayer-icon {
+    font-size: 14px;
+  }
+}

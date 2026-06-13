@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أوقات الصلاة</title>
+    <meta name="description" content="تطبيق أوقات الصلاة — تعرف على مواقيت الصلوات الخمس والوقت المتبقي لكل صلاة">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="loading-state">
+
+    <div id="paje"></div>
+
+
+    <h1>🕌 أوقات الصلاة</h1>
+
+
+    <div class="card">
+        <h3>الصلاة القادمة: <span id="nextPrayerName">--</span></h3>
+        <p id="time">00:00:00</p>
+        <p class="city-label" id="currentCity">جاري التحديد...</p>
+    </div>
+
+
+    <div class="hijri-section">
+        <h3>التاريخ الهجري</h3>
+        <p id="hijri">جاري التحميل...</p>
+    </div>
+
+
+    <div class="selects-row">
+        <div class="select-group">
+            <label for="country">اختر الدولة:</label>
+            <select id="country">
+            </select>
+        </div>
+        <div class="select-group">
+            <label for="city">اختر المدينة:</label>
+            <select id="city">
+
+            </select>
+        </div>
+    </div>
+
+
+    <div id="statusMsg"></div>
+
+
+    <div class="prayerTimes">
+
+        <div class="prayerTime" id="card-fajr">
+            <span class="prayer-icon">🌙</span>
+            <h3>الفجر</h3>
+            <p class="prayer-time-value" id="fajr">--:--</p>
+            <p class="remaining-label">المتبقي</p>
+            <p class="remaining-value" id="remainingFajr">--:--:--</p>
+        </div>
+
+        <div class="prayerTime" id="card-shurooq">
+            <span class="prayer-icon">⛅</span>
+            <h3>الشروق</h3>
+            <p class="prayer-time-value" id="shurooq">--:--</p>
+            <p class="remaining-label">المتبقي</p>
+            <p class="remaining-value" id="remainingShurooq">--:--:--</p>
+        </div>
+
+        <div class="prayerTime" id="card-dhuhr">
+            <span class="prayer-icon">☀️</span>
+            <h3>الظهر</h3>
+            <p class="prayer-time-value" id="dhuhr">--:--</p>
+            <p class="remaining-label">المتبقي</p>
+            <p class="remaining-value" id="remainingDhuhr">--:--:--</p>
+        </div>
+
+        <div class="prayerTime" id="card-asr">
+            <span class="prayer-icon">🌤️</span>
+            <h3>العصر</h3>
+            <p class="prayer-time-value" id="asr">--:--</p>
+            <p class="remaining-label">المتبقي</p>
+            <p class="remaining-value" id="remainingAsr">--:--:--</p>
+        </div>
+
+        <div class="prayerTime" id="card-maghrib">
+            <span class="prayer-icon">🌅</span>
+            <h3>المغرب</h3>
+            <p class="prayer-time-value" id="maghrib">--:--</p>
+            <p class="remaining-label">المتبقي</p>
+            <p class="remaining-value" id="remainingMaghrib">--:--:--</p>
+        </div>
+
+        <div class="prayerTime" id="card-isha">
+            <span class="prayer-icon">🌃</span>
+            <h3>العشاء</h3>
+            <p class="prayer-time-value" id="isha">--:--</p>
+            <p class="remaining-label">المتبقي</p>
+            <p class="remaining-value" id="remainingIsha">--:--:--</p>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="main.js"></script>
+</body>
+
+</html>
