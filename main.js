@@ -93,7 +93,16 @@ function populateCountries() {
     countrySelect.appendChild(option);
   }
 }
-
+// change time format from 24 to 12.
+function formatTo12Hour(timestring) {
+  let [hours, minutes] =
+    timestring.split(':');
+  hours = parseInt(hours);
+  let ampm = hours >= 12 ? 'م' : 'ص';
+  hours = hours % 12;
+  let hours12 = hours ? hours : 12;
+  return hours12 + ":" + minutes + " <span style='font-size: 0.5em;'>" + ampm + "</span>";
+}
 
 function populateCities(countryCode) {
   citySelect.innerHTML = "";
@@ -124,12 +133,12 @@ function getPrayerTimes(country, city) {
       const timings = response.data.data.timings;
       const dateObj = response.data.data.date;
 
-      document.getElementById("fajr").innerHTML = timings.Fajr;
-      document.getElementById("shurooq").innerHTML = timings.Sunrise;
-      document.getElementById("dhuhr").innerHTML = timings.Dhuhr;
-      document.getElementById("asr").innerHTML = timings.Asr;
-      document.getElementById("maghrib").innerHTML = timings.Maghrib;
-      document.getElementById("isha").innerHTML = timings.Isha;
+      document.getElementById("fajr").innerHTML = formatTo12Hour(timings.Fajr);
+      document.getElementById("shurooq").innerHTML = formatTo12Hour(timings.Sunrise);
+      document.getElementById("dhuhr").innerHTML = formatTo12Hour(timings.Dhuhr);
+      document.getElementById("asr").innerHTML = formatTo12Hour(timings.Asr);
+      document.getElementById("maghrib").innerHTML = formatTo12Hour(timings.Maghrib);
+      document.getElementById("isha").innerHTML = formatTo12Hour(timings.Isha);
 
       const hijri = dateObj.hijri;
       document.getElementById("hijri").innerHTML =
@@ -160,7 +169,7 @@ function startCountdown(timings) {
     { name: "العشاء", time: timings.Isha, id: "Isha" },
   ];
 
-  
+
   const prayersData = prayers.map((p) => {
     let [hours, minutes] = p.time.split(" ")[0].split(":");
     return { ...p, hours: parseInt(hours, 10), minutes: parseInt(minutes, 10) };
@@ -168,7 +177,7 @@ function startCountdown(timings) {
 
   changeBackground(prayersData, new Date());
 
-  
+
   const dhuhrTitle = document.querySelector("#card-dhuhr h3");
   const nextPrayerNameEl = document.getElementById("nextPrayerName");
   const timeEl = document.getElementById("time");
@@ -184,7 +193,7 @@ function startCountdown(timings) {
   countdownInterval = setInterval(() => {
     let now = new Date();
 
-    
+
     let isFriday = now.getDay() === 5;
     let dhuhrName = isFriday ? "الجمعة" : "الظهر";
     prayersData[2].name = dhuhrName;
@@ -199,13 +208,13 @@ function startCountdown(timings) {
       let prayerDate = new Date();
       prayerDate.setHours(prayer.hours, prayer.minutes, 0, 0);
 
-      
+
       if (prayerDate < now) {
         prayerDate.setDate(prayerDate.getDate() + 1);
-      } 
-      
+      }
+
       if (!nextPrayer || prayerDate < nextPrayer.date) {
-        
+
         nextPrayer = { ...prayer, date: prayerDate };
       }
 
@@ -214,7 +223,7 @@ function startCountdown(timings) {
       remainingEls[prayer.id].innerHTML = formatTimeDiff(diff);
     });
 
-    
+
     if (!nextPrayer) {
       let fajrDate = new Date();
       fajrDate.setHours(prayersData[0].hours, prayersData[0].minutes, 0, 0);
@@ -226,7 +235,7 @@ function startCountdown(timings) {
     nextPrayerNameEl.innerHTML = nextPrayer.name;
     timeEl.innerHTML = formatTimeDiff(diffNext);
 
-    
+
     changeBackground(prayersData, now);
   }, 1000);
 }
@@ -289,10 +298,10 @@ citySelect.addEventListener("change", function () {
 function updateOnlineStatus() {
   if (navigator.onLine) {
     document.getElementById("statusMsg").innerHTML = "";
-    
+
     getPrayerTimes(countrySelect.value, citySelect.value);
-  } 
   }
+}
 
 
 
@@ -304,7 +313,7 @@ if (!navigator.onLine) {
   updateOnlineStatus();
 }
 
-let currentPeriod = ""; 
+let currentPeriod = "";
 
 
 function changeBackground(prayersData, now = new Date()) {
@@ -331,7 +340,7 @@ function changeBackground(prayersData, now = new Date()) {
   if (currentPeriod !== newPeriod) {
     currentPeriod = newPeriod;
 
-    
+
     paje.classList.remove("bg-moon", "bg-sun", "bg-sunrise", "bg-sunset");
     document.body.classList.remove(
       "period-night",
